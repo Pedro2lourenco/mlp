@@ -26,7 +26,7 @@ def cross_entropy(p,ytrue):
 
     return np.mean(loss)
 
-# Gabarito (Alvos): Amostra 1 é Obesa [0, 1] | Amostra 2 é Não Obesa [1, 0]
+#Amostra 1 é Obesa [0, 1] | Amostra 2 é Não Obesa [1, 0]
 yreal = np.array([[0.0, 1.0],[1.0, 0.0]])
 
 np.random.seed(42)
@@ -43,7 +43,7 @@ b1 = np.zeros((1,hidden))
 W2 = np.random.randn(hidden,out)*.01
 b2 = np.zeros((1,out))
 
-# Matriz de características
+#Matriz de caracteristicas
 data = np.array([[1.76,98,31.6],[1.8,75.,23.1]])
 
 proba = fowrd_pass(data,W1,b1,W2,b2)
