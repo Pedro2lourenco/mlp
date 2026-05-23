@@ -1,0 +1,50 @@
+import numpy as np
+
+def softmax(logits):
+
+    return np.exp(logits - np.max(logits,axis=-1, keepdims=True))/np.sum(np.exp(logits - np.max(logits,axis=-1, keepdims=True)),axis=-1, keepdims=True)
+
+def ReLu(x):
+    return np.maximum(0,x)
+
+def fowrd_pass(X,W_1,b_1,W_2,b_2):
+
+    z1 = np.dot(X,W_1) + b_1
+    h1 = ReLu(z1)
+
+    z2 = np.dot(h1,W_2) + b_2
+    h2 = softmax(z2)
+
+    return h2
+
+def cross_entropy(p,ytrue):
+
+    P_clip = np.clip(p,1e-5,1.0 - 1e-5)
+
+    loss = -np.sum(ytrue*np.log(P_clip),axis=-1)
+
+    return np.mean(loss)
+
+
+yreal = np.array([[0.0, 1.0],[1.0, 0.0]])
+
+np.random.seed(42)
+
+in_size = 3
+hidden = 5
+out = 2
+
+W1 = np.random.randn(in_size,hidden)*.01
+b1 = np.zeros((1,hidden))
+
+W2 = np.random.randn(hidden,out)*.01
+b2 = np.zeros((1,out))
+
+data = np.array([[1.8,75.,23.1],[1.76,98,31.6]])
+
+proba = fowrd_pass(data,W1,b1,W2,b2)
+
+final_loss = cross_entropy(proba,yreal)
+
+print(proba)
+print(final_loss)
