@@ -1,5 +1,6 @@
 import numpy as np
 
+
 def softmax(logits):
 
     return np.exp(logits - np.max(logits,axis=-1, keepdims=True))/np.sum(np.exp(logits - np.max(logits,axis=-1, keepdims=True)),axis=-1, keepdims=True)
@@ -25,10 +26,12 @@ def cross_entropy(p,ytrue):
 
     return np.mean(loss)
 
-
+# Gabarito (Alvos): Amostra 1 é Obesa [0, 1] | Amostra 2 é Não Obesa [1, 0]
 yreal = np.array([[0.0, 1.0],[1.0, 0.0]])
 
 np.random.seed(42)
+
+#(Altura, Peso, IMC) -> 5 neur -> 2 classes
 
 in_size = 3
 hidden = 5
@@ -40,11 +43,14 @@ b1 = np.zeros((1,hidden))
 W2 = np.random.randn(hidden,out)*.01
 b2 = np.zeros((1,out))
 
-data = np.array([[1.8,75.,23.1],[1.76,98,31.6]])
+# Matriz de características
+data = np.array([[1.76,98,31.6],[1.8,75.,23.1]])
 
 proba = fowrd_pass(data,W1,b1,W2,b2)
 
 final_loss = cross_entropy(proba,yreal)
 
-print(proba)
-print(final_loss)
+print(f"1: Saudavel = {proba[0][0]*100:.2f}% | Obesa = {proba[0][1]*100:.2f}%")
+print(f"2: Saudável = {proba[1][0]*100:.2f}% | Obesa = {proba[1][1]*100:.2f}%")
+print(f"Loss: {final_loss}")
+
